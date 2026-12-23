@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For MoMo</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,400&family=JetBrains+Mono:wght@400;700&family=Noto+Serif+Bengali:wght@300&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#000;--paper:#f3eee3;--dim:#8d877b;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ink);color:var(--paper);font:15px/1.7 "JetBrains Mono",monospace;overflow-x:hidden}
+main,#boot{max-width:640px;margin:auto;padding:32px 22px}
+#boot{min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+#log{white-space:pre-wrap}
+button{font:700 15px "JetBrains Mono",monospace;background:var(--paper);color:var(--ink);border:0;padding:16px 22px;cursor:pointer;margin-top:24px;touch-action:none;user-select:none;-webkit-user-select:none}
+button:focus-visible{outline:2px solid var(--paper);outline-offset:4px}
+[hidden]{display:none!important}
+h1,h2,.big{font-family:Fraunces,serif;font-weight:300;line-height:1.1}
+h1{font-size:clamp(46px,13vw,84px)}
+h2{font-size:32px;margin:96px 0 24px}
+.c{color:var(--dim)}
+.commit{border-left:1px solid var(--dim);padding:0 0 34px 20px;position:relative}
+.commit:before{content:"";position:absolute;left:-5px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--paper)}
+.commit b{display:block}
+.test{padding:7px 0;border-bottom:1px solid #2a2822}
+.letter{background:var(--paper);color:var(--ink);padding:30px 24px;font:italic 20px/1.6 Fraunces,serif}
+#secret{text-align:center;padding:100px 0 60px}
+#hold{width:100%;background:linear-gradient(90deg,#fff var(--p,0%),#8d877b var(--p,0%))}
+.big{font-size:clamp(48px,14vw,92px);font-style:italic;margin:30px 0;min-height:2.3em}
+.heart{position:fixed;top:-30px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.heart{display:none}}
+</style>
+</head>
+<body>
+
+<div id="boot">
+  <div id="log" aria-live="polite"></div>
+  <div><button id="run" hidden>Open your birthday lesson</button></div>
+</div>
+
+<main id="app" hidden>
+  <h1>Happy birthday,<br>MoMo</h1>
+  <p class="c">Sneha, my favourite chapter</p>
+  <p style="margin-top:24px">Days since my favourite lesson began:<br><b id="up"></b></p>
+
+  <h2>Our chapters</h2>
+  <div class="commit"><b>Chapter 1: The first hello</b><span class="c">1 March 2026</span><p>The first time I saw you, at your home, something in me felt at home too. I didn’t expect leaving to feel so heavy, but it did.</p></div>
+  <div class="commit"><b>Chapter 2: Blessed by Maa Durga</b><span class="c">18 October 2026</span><p>Durga Puja night. No plan, no warning, just you. It felt as if Maa Durga herself had blessed that moment and written us into it.</p></div>
+  <div class="commit"><b>Chapter 3: Our first coffee</b><span class="c">13 November 2026</span><p>One sudden plan of mine, one afternoon coffee before you left. For the first time it was only you and me, and simply sitting beside you was enough.</p></div>
+  <div class="commit"><b>Chapter 4: Priti Lagnik Utsav</b><span class="c">20 December 2026</span><p>I didn’t even know if I would get to meet you, yet everything fell into place. A whole day by your side, so close. I looked at you, you looked at me, and without saying much we felt each other there. My heart was full.</p></div>
+
+  <h2>MoMo’s report card</h2>
+  <div id="tests"></div>
+  <p id="sum" style="margin-top:14px"></p>
+
+  <h2>A letter for you</h2>
+  <div class="letter">
+    <p>MoMo,</p><br>
+    <p>You are unlike anyone I know. You never try to be different, you simply are, and that is what makes you so rare. I adore you exactly as you are.</p><br>
+    <p>Since day one, my eyes have found their way to you, and my thoughts have stayed there. I miss you in the middle of ordinary days. I keep waiting for the next time I’ll see you beside me.</p><br>
+    <p>Being with you feels surreal, like something too good to be real that somehow is. You are very, very special to me.</p><br>
+    <p>Bibek</p>
+  </div>
+
+  <section id="secret">
+    <p>There is one lesson I have never dared to say aloud.<br><span class="c">I’ve kept it private, waiting for the right moment.</span></p>
+    <button id="hold">Press and hold to hear it</button>
+    <div class="big" id="love" aria-live="polite"></div>
+    <p id="after" hidden>No practice, no joke, no taking it back.<br>I mean every word, MoMo.<br><br><span class="c">Today, tomorrow and every day after, I choose you.</span><br><br>Happy birthday. 🤍<br>Yours, Bibek</p>
+  </section>
+<section id="next" hidden style="text-align:center;min-height:100vh;padding-top:80px;font:300 21px/2.1 'Noto Serif Bengali',serif" lang="bn">
+    <p>তোমায় প্রথম দেখেই মনে হলো, কত দিনের চেনা,<br>
+    পুজোর রাতের সেই দেখাটা আজও ভোলা যায় না।<br>
+    এক কাপ কফি, পাশে তুমি, থমকে থাকা বিকেল,<br>
+    তোমায় নিয়েই সাজাতে চাই আমার আগামীকাল।<br>
+    ভালোবাসি, মোমো ❤️</p>
+    <a id="song" href="" target="_blank" rel="noopener" lang="en" hidden aria-label="Play the song I chose for you" style="margin-top:30px;color:var(--paper);font:14px 'JetBrains Mono',monospace;text-decoration:none"><span style="display:grid;place-items:center;width:76px;height:76px;margin:0 auto 10px;border-radius:50%;background:#e11d2e"><span style="margin-left:7px;border-style:solid;border-width:15px 0 15px 24px;border-color:transparent transparent transparent #fff"></span></span>Play our song</a>
+  </section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id), wait=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{
+  for(const line of ["Good morning, class.","Taking attendance...","Sneha (MoMo)?  Present, and always on my mind.","Today’s subject: you.","Homework: keep smiling.","The lesson is ready."]){
+    for(const ch of line){$("log").textContent+=ch;await wait(28)}
+    $("log").textContent+="\n";await wait(350);
+  }
+  $("run").hidden=false;
+})();
+
+function hearts(n){for(let i=0;i<n;i++){const h=document.createElement("span");h.className="heart";h.textContent=["🤍","✨","✏️"][i%3];h.style.left=Math.random()*95+"vw";h.style.animationDuration=3+Math.random()*4+"s";h.style.animationDelay=Math.random()*2+"s";document.body.append(h);setTimeout(()=>h.remove(),9500)}}
+
+$("run").onclick=()=>{$("boot").hidden=true;$("app").hidden=false;scrollTo(0,0);hearts(40)};
+
+const start=new Date(2026,2,1);
+setInterval(()=>{let s=Math.floor((Date.now()-start)/1000);$("up").textContent=`${Math.floor(s/86400)} days ${Math.floor(s/3600)%24}h ${Math.floor(s/60)%60}m ${s%60}s`},1000);
+
+const tests=["Beauty: A+","A voice that calms me instantly: A+","Understanding: A+","Caring: A+","Ego: none at all","Positivity: A+","Depth and maturity: A+","Dressing sense: A+","Being adorably possessive about me: A+"];
+new IntersectionObserver(async(e,o)=>{
+  if(!e[0].isIntersecting)return;o.disconnect();
+  for(const t of tests){const d=document.createElement("div");d.className="test";d.textContent="✓ "+t;$("tests").append(d);await wait(400)}
+  $("sum").textContent="Teacher’s remark: one of a kind.";
+}).observe($("tests"));
+
+let p=0,timer,done=false;
+const btn=$("hold");
+function press(){if(done||timer)return;timer=setInterval(()=>{btn.style.setProperty("--p",(p+=2)+"%");if(p>=100)reveal()},50)}
+function release(){clearInterval(timer);timer=null;if(!done){p=0;btn.style.setProperty("--p","0%")}}
+btn.onpointerdown=press;
+["pointerup","pointerleave","pointercancel","blur"].forEach(e=>btn.addEventListener(e,release));
+btn.onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();press()}};
+btn.onkeyup=release;
+btn.oncontextmenu=e=>e.preventDefault();
+
+function reveal(){
+  done=true;clearInterval(timer);btn.hidden=true;
+  const msg=["I"," ","❤️"," ",..."you, MoMo"," ","😊"];let n=0;
+  const t=setInterval(()=>{
+    $("love").textContent=msg.map((c,i)=>i<n||c===" "?c:"abcdefgh"[Math.random()*8|0]).join("");
+    if((n+=.25)>msg.length){clearInterval(t);$("love").textContent=msg.join("");$("after").hidden=false;hearts(70)}
+  },60);
+}
+
+const SONG="https://youtu.be/tfOhP4Anuq0?list=RDtfOhP4Anuq0&t=169";
+const turn=document.createElement("button");turn.textContent="Turn the page";turn.hidden=true;$("after").after(turn);
+new MutationObserver(()=>{turn.hidden=$("after").hidden}).observe($("after"),{attributes:true});
+turn.onclick=()=>{turn.hidden=true;$("next").hidden=false;if(SONG){$("song").href=SONG;$("song").hidden=false;$("song").style.display="inline-block"}$("next").scrollIntoView({behavior:"smooth"})};
+</script>
+</body>
+</html>
